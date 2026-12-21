@@ -2,3 +2,7 @@
 
 3.   "sub": "DanielGDaube", "auth": "ROLE_USER,FACTOR_PASSWORD"
 4. An ordinary user should not be allowed to add a sneaker to the database
+
+
+
+8. SneakerId = 15
