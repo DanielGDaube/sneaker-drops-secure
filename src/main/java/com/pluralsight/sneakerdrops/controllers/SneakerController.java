@@ -5,6 +5,7 @@ import com.pluralsight.sneakerdrops.service.SneakerService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -43,6 +44,7 @@ public class SneakerController {
     //   /sneakers?brand=Nike&maxPrice=200&limited=false
     // The types are objects (String, BigDecimal, Boolean) so that a missing value can be null.
     @GetMapping
+    @PreAuthorize("permitAll()")
     public List<Sneaker> getAll(@RequestParam(required = false) String brand,
                                 @RequestParam(required = false) BigDecimal minPrice,
                                 @RequestParam(required = false) BigDecimal maxPrice,
@@ -54,6 +56,7 @@ public class SneakerController {
     // GET /sneakers/abc answers 400 from Spring itself: it cannot turn "abc" into an int,
     // so this method never runs.
     @GetMapping("/{id}")
+    @PreAuthorize("permitAll()")
     public Sneaker getById(@PathVariable int id) {
         if (id <= 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The id must be 1 or more, not " + id);
@@ -69,6 +72,7 @@ public class SneakerController {
     // POST /sneakers: creates a sneaker from the JSON body and answers 201 with the new row and its id.
     // @Valid checks the rules on Sneaker first: a bad body answers 400 and this method never runs.
     @PostMapping
+    @PreAuthorize("isAuthenticated()")
     public ResponseEntity<Sneaker> create(@Valid @RequestBody Sneaker sneaker) {
         checkReleaseYear(sneaker);
 
@@ -83,6 +87,7 @@ public class SneakerController {
 
     // PUT /sneakers/{id}: replaces every field of one sneaker and answers 200 with the saved sneaker.
     @PutMapping("/{id}")
+    @PreAuthorize("isAuthenticated()")
     public Sneaker update(@PathVariable int id, @Valid @RequestBody Sneaker sneaker) {
         checkReleaseYear(sneaker);
 
@@ -95,6 +100,7 @@ public class SneakerController {
 
     // DELETE /sneakers/{id}: removes one sneaker and answers 204 No Content.
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> delete(@PathVariable int id) {
         boolean deleted = sneakerService.delete(id);
         if (!deleted) {
