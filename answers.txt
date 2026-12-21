@@ -1,0 +1,4 @@
+
+
+3.   "sub": "DanielGDaube",
+     "auth": "ROLE_USER,FACTOR_PASSWORD"
