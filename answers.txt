@@ -6,3 +6,10 @@
 
 
 8. SneakerId = 15
+
+
+
+
+
+
+15. You need a new token after changing your role
